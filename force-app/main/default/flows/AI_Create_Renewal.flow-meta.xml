@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>68.0</apiVersion>
+    <label>AI Create Renewal</label>
+    <description>Creates the renewal Opportunity for a Contract. Runs as the person who confirmed.</description>
+    <environments>Default</environments>
+    <processType>AutoLaunchedFlow</processType>
+    <runInMode>DefaultMode</runInMode>
+    <status>Active</status>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector><targetReference>Get_Contract</targetReference></connector>
+    </start>
+    <recordLookups>
+        <name>Get_Contract</name>
+        <label>Get Contract</label>
+        <locationX>50</locationX>
+        <locationY>150</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector><targetReference>Get_Record_Type</targetReference></connector>
+        <filterLogic>and</filterLogic>
+        <filters><field>Id</field><operator>EqualTo</operator><value><elementReference>contractId</elementReference></value></filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Contract</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Record_Type</name>
+        <label>Get Record Type</label>
+        <locationX>50</locationX>
+        <locationY>300</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector><targetReference>Get_Account</targetReference></connector>
+        <filterLogic>and</filterLogic>
+        <filters><field>SobjectType</field><operator>EqualTo</operator><value><stringValue>Opportunity</stringValue></value></filters>
+        <filters><field>DeveloperName</field><operator>EqualTo</operator><value><elementReference>RecordTypeName</elementReference></value></filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>RecordType</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Account</name>
+        <label>Get Account</label>
+        <locationX>50</locationX>
+        <locationY>450</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector><targetReference>Create_Opportunity</targetReference></connector>
+        <filterLogic>and</filterLogic>
+        <filters><field>Id</field><operator>EqualTo</operator><value><elementReference>Get_Contract.AccountId</elementReference></value></filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Account</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordCreates>
+        <name>Create_Opportunity</name>
+        <label>Create Opportunity</label>
+        <locationX>50</locationX>
+        <locationY>600</locationY>
+        <inputAssignments><field>Name</field><value><elementReference>OppName</elementReference></value></inputAssignments>
+        <inputAssignments><field>AccountId</field><value><elementReference>Get_Contract.AccountId</elementReference></value></inputAssignments>
+        <inputAssignments><field>Product_Line__c</field><value><elementReference>Get_Contract.Product_Line__c</elementReference></value></inputAssignments>
+        <inputAssignments><field>RecordTypeId</field><value><elementReference>Get_Record_Type.Id</elementReference></value></inputAssignments>
+        <inputAssignments><field>StageName</field><value><stringValue>Prospecting</stringValue></value></inputAssignments>
+        <inputAssignments><field>CloseDate</field><value><elementReference>Get_Contract.EndDate</elementReference></value></inputAssignments>
+        <inputAssignments><field>Renewal_Of__c</field><value><elementReference>contractId</elementReference></value></inputAssignments>
+        <object>Opportunity</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+        <connector><targetReference>Set_Output</targetReference></connector>
+    </recordCreates>
+    <assignments>
+        <name>Set_Output</name>
+        <label>Set Output</label>
+        <locationX>50</locationX>
+        <locationY>750</locationY>
+        <assignmentItems><assignToReference>opportunityId</assignToReference><operator>Assign</operator><value><elementReference>Create_Opportunity</elementReference></value></assignmentItems>
+    </assignments>
+    <formulas>
+        <name>OppName</name>
+        <dataType>String</dataType>
+        <expression>LEFT({!Get_Account.Name}, 100) &amp; " renewal " &amp; TEXT(YEAR({!Get_Contract.EndDate}))</expression>
+    </formulas>
+    <formulas>
+        <name>RecordTypeName</name>
+        <dataType>String</dataType>
+        <expression>SUBSTITUTE(TEXT({!Get_Contract.Product_Line__c}), " ", "_")</expression>
+    </formulas>
+    <variables>
+        <name>contractId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>opportunityId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>true</isOutput>
+    </variables>
+</Flow>

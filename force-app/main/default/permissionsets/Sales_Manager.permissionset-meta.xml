@@ -6,8 +6,21 @@
     <objectPermissions><allowCreate>true</allowCreate><allowDelete>false</allowDelete><allowEdit>true</allowEdit><allowRead>true</allowRead><modifyAllRecords>false</modifyAllRecords><object>Account</object><viewAllRecords>false</viewAllRecords></objectPermissions>
     <objectPermissions><allowCreate>true</allowCreate><allowDelete>false</allowDelete><allowEdit>true</allowEdit><allowRead>true</allowRead><modifyAllRecords>false</modifyAllRecords><object>Opportunity</object><viewAllRecords>false</viewAllRecords></objectPermissions>
     <objectPermissions><allowCreate>false</allowCreate><allowDelete>false</allowDelete><allowEdit>false</allowEdit><allowRead>true</allowRead><modifyAllRecords>false</modifyAllRecords><object>Contract</object><viewAllRecords>false</viewAllRecords></objectPermissions>
+    <objectPermissions><allowCreate>true</allowCreate><allowDelete>false</allowDelete><allowEdit>true</allowEdit><allowRead>true</allowRead><modifyAllRecords>false</modifyAllRecords><object>AI_Action_Proposal__c</object><viewAllRecords>false</viewAllRecords></objectPermissions>
     <fieldPermissions><editable>true</editable><field>Opportunity.Renewal_Of__c</field><readable>true</readable></fieldPermissions>
     <fieldPermissions><editable>false</editable><field>Contract.Product_Line__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>AI_Action_Proposal__c.Type__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>AI_Action_Proposal__c.Status__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>AI_Action_Proposal__c.Target_Id__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>AI_Action_Proposal__c.Field__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>AI_Action_Proposal__c.Old_Value__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>AI_Action_Proposal__c.New_Value__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>AI_Action_Proposal__c.Reason__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>AI_Action_Proposal__c.Failure_Message__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>AI_Action_Proposal__c.Target_Last_Modified__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>AI_Action_Proposal__c.Decided_At__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>AI_Action_Proposal__c.Expires_At__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>AI_Action_Proposal__c.Decided_By__c</field><readable>true</readable></fieldPermissions>
     <recordTypeVisibilities><recordType>Opportunity.Line_A</recordType><visible>true</visible></recordTypeVisibilities>
     <recordTypeVisibilities><recordType>Opportunity.Line_B</recordType><visible>true</visible></recordTypeVisibilities>
 </PermissionSet>
