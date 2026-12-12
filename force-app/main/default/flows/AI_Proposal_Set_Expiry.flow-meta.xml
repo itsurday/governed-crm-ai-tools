@@ -10,6 +10,7 @@
         <locationX>50</locationX>
         <locationY>0</locationY>
         <connector><targetReference>Set_Fields</targetReference></connector>
+        <filterFormula>ISNEW()</filterFormula>
         <object>AI_Action_Proposal__c</object>
         <recordTriggerType>Create</recordTriggerType>
         <triggerType>RecordBeforeSave</triggerType>

@@ -6,3 +6,4 @@ dist
 .localdevserver
 .env
 *.log
+test-results

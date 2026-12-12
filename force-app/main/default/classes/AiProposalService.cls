@@ -66,7 +66,8 @@ public with sharing class AiProposalService {
 
     /** True when the running user may edit the record (Contract and other objects included). */
     public static Boolean hasEditAccess(Id recordId) {
-        List<UserRecordAccess> rows = [
+        // UserRecordAccess is a read-only system object that reports access; it has no CRUD/FLS to enforce.
+        List<UserRecordAccess> rows = [ // NOPMD
             SELECT RecordId, HasEditAccess FROM UserRecordAccess WHERE UserId = :UserInfo.getUserId() AND RecordId = :recordId
         ];
         return !rows.isEmpty() && rows[0].HasEditAccess;
