@@ -72,7 +72,7 @@ Screenshots in `docs/screenshots/`, taken in the fresh org with seed data:
 | Renewal | `demo-5-renewal-confirmed.png` | renewal Opportunity created after Confirm |
 | Revenue Ops audit | `demo-6-revops-audit-report.png` | AI Tool Calls report as `revops`, 8 calls listed |
 
-The stale-proposal refusal and the injection Account are not in the screenshots. Apex tests prove them: `AiProposalToolsTest` (stale check) and `ThreatModelTest` (injection Description never returned, no write without confirm). The build-vs-configure table is `docs/build-vs-configure.md`.
+The stale-proposal refusal and the injection Account are not in the screenshots. Apex tests prove them: `AiProposalServiceTest` (stale check) and `ThreatModelTest` (injection Description never returned, no write without confirm). The build-vs-configure table is `docs/build-vs-configure.md`.
 
 ## 5. [x] README complete; threat model has a passing negative test per threat
 
