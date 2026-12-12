@@ -18,7 +18,7 @@ Prerequisites: Salesforce CLI (`sf`), a Dev Hub authorized as alias `dev-hub`, N
 powershell -File scripts/setup.ps1
 ```
 
-This creates or reuses the scratch org `gcai` (Enterprise, 30 days), deploys `force-app`, generates the users `rep-a`, `rep-b`, `mgr-a` and `revops`, and runs `scripts/seed.apex` when it exists. It is safe to run again.
+This creates or reuses the scratch org `gcai` (Enterprise, 30 days), deploys `force-app`, generates the users `rep-a`, `rep-b`, `mgr-a` and `revops` (with roles and permission sets), and loads the synthetic data with `scripts/seed.apex` (30 Accounts, 40 Opportunities, 12 Contracts). It is safe to run again.
 
 Source API version: **68.0** (the newest version that Salesforce CLI 2.159.7 supports).
 
@@ -30,13 +30,16 @@ npm ci
 npm run lint
 npm run test:unit -- --passWithNoTests
 ```
-Apex tests (ticket 2 onwards): `scripts/test-all.ps1`.
+Apex access tests: `sf apex run test --class-names AccessModelTest --target-org gcai --result-format human --wait 10`.
+Access checks as the real users (after setup): `powershell -File scripts/verify-access.ps1`.
+The access model is described in [docs/security-model.md](docs/security-model.md).
 
 ## Demo
 TODO (ticket 8).
 
 ## Architecture and ADRs
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
+- [docs/security-model.md](docs/security-model.md)
 - [0001 Hosted MCP later](docs/adr/0001-hosted-mcp-later.md)
 - [0002 Writes are proposals](docs/adr/0002-proposals.md)
 - [0003 Field allowlist](docs/adr/0003-field-allowlist.md)
@@ -49,3 +52,4 @@ TODO (ticket 8): `docs/threat-model.md`.
 
 ## Not affiliated
 This is a personal portfolio project. It is not affiliated with, endorsed by, or connected to any company. All data is synthetic.
+- [0007 Contract Private and test limits](docs/adr/0007-contract-private-and-test-limits.md)

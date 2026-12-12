@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Line_B</fullName>
+    <active>true</active>
+    <label>Line B</label>
+    <businessProcess>Standard_Sales</businessProcess>
+    <description>Opportunities of Line B. Product Line is limited to Line B.</description>
+    <picklistValues>
+        <picklist>Product_Line__c</picklist>
+        <values><fullName>Line B</fullName><default>true</default></values>
+    </picklistValues>
+</RecordType>

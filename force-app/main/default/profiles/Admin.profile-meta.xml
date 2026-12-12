@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Profile xmlns="http://soap.sforce.com/2006/04/metadata">
+    <custom>false</custom>
+    <fieldPermissions><editable>true</editable><field>Contract.Product_Line__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Opportunity.Renewal_Of__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Account.AccountNumber</field><readable>true</readable></fieldPermissions>
+    <userPermissions><enabled>true</enabled><name>DeleteActivatedContract</name></userPermissions>
+    <recordTypeVisibilities><default>true</default><recordType>Opportunity.Line_A</recordType><visible>true</visible></recordTypeVisibilities>
+    <recordTypeVisibilities><default>false</default><recordType>Opportunity.Line_B</recordType><visible>true</visible></recordTypeVisibilities>
+</Profile>

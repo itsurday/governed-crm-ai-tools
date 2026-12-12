@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Renewal_Of__c</fullName>
+    <label>Renewal Of</label>
+    <description>The Contract this renewal opportunity continues.</description>
+    <referenceTo>Contract</referenceTo>
+    <relationshipLabel>Renewal Opportunities</relationshipLabel>
+    <relationshipName>Renewal_Opportunities</relationshipName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

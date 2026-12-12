@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SharingRules xmlns="http://soap.sforce.com/2006/04/metadata">
+    <sharingCriteriaRules>
+        <fullName>Line_A_To_Line_A_Roles</fullName>
+        <accessLevel>Read</accessLevel>
+        <label>Line A To Line A Roles</label>
+        <sharedTo><roleAndSubordinates>Line_A_Manager</roleAndSubordinates></sharedTo>
+        <criteriaItems><field>Product_Line__c</field><operation>equals</operation><value>Line A</value></criteriaItems>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>Line_B_To_Line_B_Roles</fullName>
+        <accessLevel>Read</accessLevel>
+        <label>Line B To Line B Roles</label>
+        <sharedTo><roleAndSubordinates>Line_B_Manager</roleAndSubordinates></sharedTo>
+        <criteriaItems><field>Product_Line__c</field><operation>equals</operation><value>Line B</value></criteriaItems>
+    </sharingCriteriaRules>
+    <sharingOwnerRules>
+        <fullName>VP_Sales_Owned_To_Revenue_Ops</fullName>
+        <accessLevel>Read</accessLevel>
+        <label>VP Sales Owned To Revenue Ops</label>
+        <sharedTo><role>Revenue_Ops</role></sharedTo>
+        <sharedFrom><roleAndSubordinates>VP_Sales</roleAndSubordinates></sharedFrom>
+    </sharingOwnerRules>
+</SharingRules>
