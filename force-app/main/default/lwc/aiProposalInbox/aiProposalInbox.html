@@ -1,0 +1,38 @@
+<template>
+    <lightning-card title="AI Proposals" icon-name="standard:recommendations">
+        <div class="slds-var-p-horizontal_medium">
+            <template lwc:if={hasRows}>
+                <template for:each={rows} for:item="row">
+                    <div key={row.id} class="slds-box slds-var-m-bottom_small proposal-row" data-id={row.id}>
+                        <lightning-layout multiple-rows vertical-align="center">
+                            <lightning-layout-item size="12" medium-device-size="9">
+                                <p class="slds-text-title">{row.type}</p>
+                                <p>
+                                    <a href={row.targetUrl} class="target-link">{row.targetLabel}</a>
+                                    &middot; {row.field}
+                                </p>
+                                <p class="change">{row.oldValue} &rarr; {row.newValue}</p>
+                                <p class="slds-text-color_weak">{row.reason}</p>
+                                <p class="slds-text-body_small slds-text-color_weak">
+                                    Created
+                                    <lightning-formatted-date-time value={row.createdDate} year="numeric" month="short" day="2-digit" hour="2-digit" minute="2-digit"></lightning-formatted-date-time>
+                                    <template lwc:if={row.expiresAt}>
+                                        &middot; Expires
+                                        <lightning-formatted-date-time value={row.expiresAt} year="numeric" month="short" day="2-digit" hour="2-digit" minute="2-digit"></lightning-formatted-date-time>
+                                    </template>
+                                </p>
+                            </lightning-layout-item>
+                            <lightning-layout-item size="12" medium-device-size="3" class="slds-text-align_right">
+                                <lightning-button variant="brand" label="Confirm" data-id={row.id} onclick={handleConfirm} disabled={busy} class="confirm-button"></lightning-button>
+                                <lightning-button label="Reject" data-id={row.id} onclick={handleReject} disabled={busy} class="reject-button slds-var-m-left_x-small"></lightning-button>
+                            </lightning-layout-item>
+                        </lightning-layout>
+                    </div>
+                </template>
+            </template>
+            <template lwc:else>
+                <p class="empty">No AI proposals waiting for you.</p>
+            </template>
+        </div>
+    </lightning-card>
+</template>
