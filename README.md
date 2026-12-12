@@ -1,6 +1,6 @@
 # Governed CRM Tools for AI Assistants
 
-Salesforce Sales Cloud + MCP. Work in progress: MVP ticket 1 of 8 (skeleton).
+Salesforce Sales Cloud + MCP. Work in progress: MVP ticket 3 of 8 (read tools and audit log).
 
 ## Problem
 TODO (ticket 8): an AI assistant must see only what the user may see, never send internal-only fields to a model, and change nothing without a named person's approval.
@@ -30,7 +30,7 @@ npm ci
 npm run lint
 npm run test:unit -- --passWithNoTests
 ```
-Apex access tests: `sf apex run test --class-names AccessModelTest --target-org gcai --result-format human --wait 10`.
+Apex tests: `sf apex run test --class-names AiReadToolsTest,AccessModelTest --target-org gcai --result-format human --wait 10`.
 Access checks as the real users (after setup): `powershell -File scripts/verify-access.ps1`.
 The access model is described in [docs/security-model.md](docs/security-model.md).
 
@@ -46,10 +46,12 @@ TODO (ticket 8).
 - [0004 Token from sf CLI](docs/adr/0004-token-from-sf-cli.md)
 - [0005 Testing approach](docs/adr/0005-testing-approach.md)
 - [0006 Stack and structure](docs/adr/0006-stack-and-structure.md)
+- [0007 Contract Private and test limits](docs/adr/0007-contract-private-and-test-limits.md)
+- [0008 Read tool implementation](docs/adr/0008-read-tool-implementation.md)
+- [Read tools and allowlist](docs/read-tools.md)
 
 ## Threat model
 TODO (ticket 8): `docs/threat-model.md`.
 
 ## Not affiliated
 This is a personal portfolio project. It is not affiliated with, endorsed by, or connected to any company. All data is synthetic.
-- [0007 Contract Private and test limits](docs/adr/0007-contract-private-and-test-limits.md)
