@@ -1,0 +1,21 @@
+{
+  "name": "governed-crm-ai-tools",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Governed CRM tools for AI assistants (Salesforce + MCP)",
+  "scripts": {
+    "lint": "eslint --no-error-on-unmatched-pattern force-app/main/default/lwc",
+    "test": "npm run test:unit",
+    "test:unit": "sfdx-lwc-jest"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.29.0",
+    "@lwc/eslint-plugin-lwc": "^3.1.0",
+    "@salesforce/eslint-config-lwc": "^4.0.0",
+    "@salesforce/eslint-plugin-aura": "^3.0.0",
+    "@salesforce/sfdx-lwc-jest": "^7.0.2",
+    "eslint": "^9.29.0",
+    "eslint-plugin-jest": "^28.14.0",
+    "globals": "^16.0.0"
+  }
+}
