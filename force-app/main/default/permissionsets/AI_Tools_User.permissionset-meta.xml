@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
     <label>AI Tools User</label>
-    <description>Grants the AI_Tools_User custom permission.</description>
+    <description>Grants the AI_Tools_User custom permission and the read tool classes.</description>
     <hasActivationRequired>false</hasActivationRequired>
+    <classAccesses><apexClass>AiTool_SearchAccounts</apexClass><enabled>true</enabled></classAccesses>
+    <classAccesses><apexClass>AiTool_GetOpportunitySummary</apexClass><enabled>true</enabled></classAccesses>
     <customPermissions><enabled>true</enabled><name>AI_Tools_User</name></customPermissions>
 </PermissionSet>

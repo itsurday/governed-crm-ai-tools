@@ -4,6 +4,14 @@
     <fieldPermissions><editable>true</editable><field>Contract.Product_Line__c</field><readable>true</readable></fieldPermissions>
     <fieldPermissions><editable>true</editable><field>Opportunity.Renewal_Of__c</field><readable>true</readable></fieldPermissions>
     <fieldPermissions><editable>true</editable><field>Account.AccountNumber</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>AI_Tool_Call__c.Tool__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>AI_Tool_Call__c.Called_By__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>AI_Tool_Call__c.Input_Hash__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>AI_Tool_Call__c.Record_Ids__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>AI_Tool_Call__c.Outcome__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>AI_Tool_Call__c.Denial_Reason__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>AI_Tool_Call__c.Row_Count__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>AI_Tool_Call__c.Duration_Ms__c</field><readable>true</readable></fieldPermissions>
     <userPermissions><enabled>true</enabled><name>DeleteActivatedContract</name></userPermissions>
     <recordTypeVisibilities><default>true</default><recordType>Opportunity.Line_A</recordType><visible>true</visible></recordTypeVisibilities>
     <recordTypeVisibilities><default>false</default><recordType>Opportunity.Line_B</recordType><visible>true</visible></recordTypeVisibilities>

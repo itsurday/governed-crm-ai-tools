@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ReportType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <baseObject>AI_Tool_Call__c</baseObject>
+    <category>other</category>
+    <deployed>true</deployed>
+    <description>AI tool calls</description>
+    <label>AI Tool Calls</label>
+    <sections>
+        <columns><checkedByDefault>true</checkedByDefault><field>Name</field><table>AI_Tool_Call__c</table></columns>
+        <columns><checkedByDefault>true</checkedByDefault><field>Tool__c</field><table>AI_Tool_Call__c</table></columns>
+        <columns><checkedByDefault>true</checkedByDefault><field>Called_By__c</field><table>AI_Tool_Call__c</table></columns>
+        <columns><checkedByDefault>true</checkedByDefault><field>Outcome__c</field><table>AI_Tool_Call__c</table></columns>
+        <columns><checkedByDefault>true</checkedByDefault><field>Denial_Reason__c</field><table>AI_Tool_Call__c</table></columns>
+        <columns><checkedByDefault>true</checkedByDefault><field>Row_Count__c</field><table>AI_Tool_Call__c</table></columns>
+        <columns><checkedByDefault>true</checkedByDefault><field>Duration_Ms__c</field><table>AI_Tool_Call__c</table></columns>
+        <columns><checkedByDefault>true</checkedByDefault><field>Input_Hash__c</field><table>AI_Tool_Call__c</table></columns>
+        <columns><checkedByDefault>true</checkedByDefault><field>Record_Ids__c</field><table>AI_Tool_Call__c</table></columns>
+        <columns><checkedByDefault>true</checkedByDefault><field>CreatedDate</field><table>AI_Tool_Call__c</table></columns>
+        <masterLabel>AI Tool Calls</masterLabel>
+    </sections>
+</ReportType>

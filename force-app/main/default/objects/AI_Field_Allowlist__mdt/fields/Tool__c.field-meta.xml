@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Tool__c</fullName>
+    <label>Tool</label>
+    <fieldManageability>DeveloperControlled</fieldManageability>
+    <type>MetadataRelationship</type>
+    <relationshipLabel>AI Field Allowlists</relationshipLabel>
+    <relationshipName>AI_Field_Allowlists</relationshipName>
+    <referenceTo>AI_Tool__mdt</referenceTo>
+    <required>true</required>
+</CustomField>
