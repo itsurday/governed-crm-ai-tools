@@ -9,5 +9,5 @@ Status: accepted
 - FlexiPages `AI_Sales_Home` and `AI_Opportunity_Record_Page` are in source. The Opportunity page is the org default through an `actionOverrides` entry in `Opportunity.object-meta.xml`.
 
 ## Consequences
-- Home page activation cannot be deployed from source. After the first deploy, an admin runs Lightning App Builder > AI Sales Home > Activation > Assign as Org Default, and also assigns it as App Default for Sales, because the Sales app has its own default Home that overrides the org default. This was done once in the `gcai` scratch org.
+- The Home page is the Sales app default through an `actionOverrides` entry (`pageOrSobjectType` standard-home) in `applications/standard__LightningSales.app-meta.xml`, so `scripts/setup.ps1` needs no manual Lightning App Builder step. This replaced a manual activation that the fresh-org check on 2026-12-12 showed was missing.
 - The proposal object stores the target record Id, not its name. The link text is the Id. Showing the name needs an Apex change (out of scope for this ticket).
