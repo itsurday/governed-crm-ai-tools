@@ -14,10 +14,10 @@
                                 <p class="change">{row.oldValue} &rarr; {row.newValue}</p>
                                 <p class="slds-text-color_weak">{row.reason}</p>
                                 <p class="slds-text-body_small slds-text-color_weak">
-                                    Created
+                                    Created&nbsp;
                                     <lightning-formatted-date-time value={row.createdDate} year="numeric" month="short" day="2-digit" hour="2-digit" minute="2-digit"></lightning-formatted-date-time>
                                     <template lwc:if={row.expiresAt}>
-                                        &middot; Expires
+                                        &middot; Expires&nbsp;
                                         <lightning-formatted-date-time value={row.expiresAt} year="numeric" month="short" day="2-digit" hour="2-digit" minute="2-digit"></lightning-formatted-date-time>
                                     </template>
                                 </p>

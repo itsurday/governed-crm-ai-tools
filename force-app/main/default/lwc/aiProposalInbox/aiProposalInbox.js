@@ -23,7 +23,12 @@ export default class AiProposalInbox extends LightningElement {
     wiredResult;
     proposals = [];
 
-    @wire(listMyPending, { recordId: '$recordId' })
+    // An undefined reactive parameter would stop the wire from running on Home, so send null.
+    get targetId() {
+        return this.recordId || null;
+    }
+
+    @wire(listMyPending, { recordId: '$targetId' })
     wiredProposals(result) {
         this.wiredResult = result;
         this.proposals = result.data || [];
