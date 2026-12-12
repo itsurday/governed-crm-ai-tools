@@ -5,7 +5,7 @@
     <masterLabel>AI Proposals Inbox</masterLabel>
     <description>Pending AI proposals for the current user with one-click Confirm and Reject.</description>
     <targets>
-        <target>lightning__Home</target>
+        <target>lightning__HomePage</target>
         <target>lightning__RecordPage</target>
     </targets>
     <targetConfigs>
