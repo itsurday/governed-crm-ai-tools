@@ -6,7 +6,7 @@
   "scripts": {
     "lint": "eslint --no-error-on-unmatched-pattern force-app/main/default/lwc",
     "test": "npm run test:unit",
-    "test:unit": "sfdx-lwc-jest"
+    "test:unit": "node scripts/run-lwc-jest.js"
   },
   "devDependencies": {
     "@eslint/js": "^9.29.0",
