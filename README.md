@@ -34,6 +34,38 @@ Apex tests: `sf apex run test --class-names AiReadToolsTest,AccessModelTest --ta
 Access checks as the real users (after setup): `powershell -File scripts/verify-access.ps1`.
 The access model is described in [docs/security-model.md](docs/security-model.md).
 
+## Connect an MCP client
+The MCP server in `mcp-server/` runs as one signed-in Salesforce user. You choose the user with `--target-org <alias>`. The server gets a session token from the Salesforce CLI and keeps it in memory only. All rules are enforced in Salesforce, not in the server.
+
+Build it first:
+
+```powershell
+cd mcp-server
+npm ci
+npm run build
+```
+
+Claude Code:
+
+```powershell
+claude mcp add governed-crm -- node mcp-server/dist/index.js --target-org rep-a
+```
+
+Claude Desktop (`claude_desktop_config.json`). Use the full path to the repo:
+
+```json
+{
+  "mcpServers": {
+    "governed-crm": {
+      "command": "node",
+      "args": ["<full path to repo>/mcp-server/dist/index.js", "--target-org", "rep-a"]
+    }
+  }
+}
+```
+
+Use `rep-b` instead of `rep-a` to see how the same questions give different answers for a rep in the other product line. Check both users with `node scripts/smoke-mcp.mjs --as rep-a`.
+
 ## Demo
 TODO (ticket 8).
 
