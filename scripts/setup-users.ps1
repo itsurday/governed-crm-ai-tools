@@ -1,8 +1,9 @@
-# Generates the four demo users in scratch org "gcai". Skips users whose alias already exists.
+# Generates the four demo users in a scratch org (default "gcai"). Usage: setup-users.ps1 [-Alias gcai]. Skips users whose alias already exists.
+param([string]$Alias = 'gcai')
 $ErrorActionPreference = 'Continue'  # sf writes warnings to stderr; failures are caught via exit codes
 $env:SF_SKIP_NEW_VERSION_CHECK = 'true'
 Set-Location (Split-Path -Parent $PSScriptRoot)
-$org = 'gcai'
+$org = $Alias
 $users = 'rep-a', 'rep-b', 'mgr-a', 'revops'
 
 # Users that already exist in this org (alias list is per org, so a recreated org starts empty).

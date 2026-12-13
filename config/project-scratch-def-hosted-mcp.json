@@ -1,0 +1,8 @@
+{
+  "orgName": "Governed CRM AI Tools (hosted MCP)",
+  "edition": "Enterprise",
+  "features": ["SalesforceHostedMCP"],
+  "settings": {
+    "lightningExperienceSettings": { "enableS1DesktopEnabled": true }
+  }
+}

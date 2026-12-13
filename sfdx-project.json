@@ -1,5 +1,8 @@
 {
-  "packageDirectories": [{ "path": "force-app", "default": true }],
+  "packageDirectories": [
+    { "path": "force-app", "default": true },
+    { "path": "force-app-hosted-mcp", "default": false }
+  ],
   "name": "governed-crm-ai-tools",
   "namespace": "",
   "sfdcLoginUrl": "https://login.salesforce.com",

@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<McpServerDefinition xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Five governed CRM invocable tools</description>
+    <masterLabel>Governed CRM Tools</masterLabel>
+    <tools>
+        <apiDefinition>
+            <apiIdentifier>/actions/custom/apex/AiTool_SearchAccounts</apiIdentifier>
+            <apiSource>CLASSIC</apiSource>
+            <operation>AiTool_SearchAccounts</operation>
+        </apiDefinition>
+        <destructive>false</destructive>
+        <idempotent>false</idempotent>
+        <openWorld>false</openWorld>
+        <readOnly>false</readOnly>
+        <returnDirect>false</returnDirect>
+        <toolName>search_accounts</toolName>
+        <toolTitle>Search accounts</toolTitle>
+    </tools>
+    <tools>
+        <apiDefinition>
+            <apiIdentifier>/actions/custom/apex/AiTool_GetOpportunitySummary</apiIdentifier>
+            <apiSource>CLASSIC</apiSource>
+            <operation>AiTool_GetOpportunitySummary</operation>
+        </apiDefinition>
+        <destructive>false</destructive>
+        <idempotent>false</idempotent>
+        <openWorld>false</openWorld>
+        <readOnly>false</readOnly>
+        <returnDirect>false</returnDirect>
+        <toolName>get_opportunity_summary</toolName>
+        <toolTitle>Get opportunity summary</toolTitle>
+    </tools>
+    <tools>
+        <apiDefinition>
+            <apiIdentifier>/actions/custom/apex/AiTool_ProposeOpportunityUpdate</apiIdentifier>
+            <apiSource>CLASSIC</apiSource>
+            <operation>AiTool_ProposeOpportunityUpdate</operation>
+        </apiDefinition>
+        <destructive>false</destructive>
+        <idempotent>false</idempotent>
+        <openWorld>false</openWorld>
+        <readOnly>false</readOnly>
+        <returnDirect>false</returnDirect>
+        <toolName>propose_opportunity_update</toolName>
+        <toolTitle>Propose opportunity update</toolTitle>
+    </tools>
+    <tools>
+        <apiDefinition>
+            <apiIdentifier>/actions/custom/apex/AiTool_ProposeRenewal</apiIdentifier>
+            <apiSource>CLASSIC</apiSource>
+            <operation>AiTool_ProposeRenewal</operation>
+        </apiDefinition>
+        <destructive>false</destructive>
+        <idempotent>false</idempotent>
+        <openWorld>false</openWorld>
+        <readOnly>false</readOnly>
+        <returnDirect>false</returnDirect>
+        <toolName>propose_renewal</toolName>
+        <toolTitle>Propose renewal</toolTitle>
+    </tools>
+    <tools>
+        <apiDefinition>
+            <apiIdentifier>/actions/custom/apex/AiTool_ListRenewalsDue</apiIdentifier>
+            <apiSource>CLASSIC</apiSource>
+            <operation>AiTool_ListRenewalsDue</operation>
+        </apiDefinition>
+        <destructive>false</destructive>
+        <idempotent>false</idempotent>
+        <openWorld>false</openWorld>
+        <readOnly>false</readOnly>
+        <returnDirect>false</returnDirect>
+        <toolName>list_renewals_due</toolName>
+        <toolTitle>List renewals due</toolTitle>
+    </tools>
+</McpServerDefinition>
