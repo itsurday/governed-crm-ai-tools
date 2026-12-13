@@ -14,5 +14,6 @@ Salesforce hosts MCP servers that run as the signed-in user, including the `sobj
 | Delete actions | Whole-object write access in `sobject-all` [8] | Not exposed | Build (by leaving it out) |
 | Hosting and transport | Salesforce hosts it. Sign-in through an External Client App [3][8] | Local stdio server now (ADR 0001, ADR 0011). Logic sits in invocable Apex so the transport can change | Configure later (week 2), build now |
 | Setup in a scratch org | Needs an External Client App, which cannot be created in a scratch org's Setup (workaround: package from the Dev Hub) [3] | `scripts/setup.ps1` builds everything from source | Configure when proven. Today: build |
+| Expiry of old proposals | No proposal step, so nothing to expire | Nightly scheduled Flow calls a subflow that updates Pending proposals past `Expires_At__c` to Expired | Configure |
 
 Result: the project configures what Salesforce already enforces (identity, FLS, sharing, and in time hosting) and builds only curation, confirmation, stale detection and audit.

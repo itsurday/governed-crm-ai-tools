@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>68.0</apiVersion>
+    <label>AI Expire Old Proposals</label>
+    <description>Changes Pending proposals past their expiry time to Expired. One Update Records element, so it is bulk-safe.</description>
+    <environments>Default</environments>
+    <processType>AutoLaunchedFlow</processType>
+    <runInMode>SystemModeWithoutSharing</runInMode>
+    <status>Active</status>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector><targetReference>Expire_Pending</targetReference></connector>
+    </start>
+    <recordUpdates>
+        <name>Expire_Pending</name>
+        <label>Expire Pending</label>
+        <locationX>50</locationX>
+        <locationY>150</locationY>
+        <filterLogic>and</filterLogic>
+        <filters><field>Status__c</field><operator>EqualTo</operator><value><stringValue>Pending</stringValue></value></filters>
+        <filters><field>Expires_At__c</field><operator>LessThan</operator><value><elementReference>$Flow.CurrentDateTime</elementReference></value></filters>
+        <inputAssignments><field>Status__c</field><value><stringValue>Expired</stringValue></value></inputAssignments>
+        <inputAssignments><field>Decided_At__c</field><value><elementReference>$Flow.CurrentDateTime</elementReference></value></inputAssignments>
+        <object>AI_Action_Proposal__c</object>
+    </recordUpdates>
+</Flow>

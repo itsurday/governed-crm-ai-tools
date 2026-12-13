@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>68.0</apiVersion>
+    <label>AI Expire Old Proposals Nightly</label>
+    <description>Runs every day at 02:00 and calls AI Expire Old Proposals. No logic of its own.</description>
+    <environments>Default</environments>
+    <processType>AutoLaunchedFlow</processType>
+    <runInMode>SystemModeWithoutSharing</runInMode>
+    <status>Active</status>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector><targetReference>Run_Expiry</targetReference></connector>
+        <schedule>
+            <frequency>Daily</frequency>
+            <startDate>2026-12-14</startDate>
+            <startTime>02:00:00.000Z</startTime>
+        </schedule>
+        <triggerType>Scheduled</triggerType>
+    </start>
+    <subflows>
+        <name>Run_Expiry</name>
+        <label>Run Expiry</label>
+        <locationX>50</locationX>
+        <locationY>150</locationY>
+        <flowName>AI_Expire_Old_Proposals</flowName>
+    </subflows>
+</Flow>
