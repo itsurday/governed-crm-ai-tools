@@ -25,13 +25,14 @@ afterEach(() => vi.restoreAllMocks());
 const client = () => new SalesforceClient("rep-a", "68.0");
 
 describe("tools", () => {
-  it("lists exactly the 4 tools", () => {
-    expect(TOOLS.map((t) => t.name)).toEqual(["search_accounts", "get_opportunity_summary", "propose_opportunity_update", "propose_renewal"]);
+  it("lists exactly the 5 tools", () => {
+    expect(TOOLS.map((t) => t.name)).toEqual(["search_accounts", "get_opportunity_summary", "list_renewals_due", "propose_opportunity_update", "propose_renewal"]);
   });
 
   it.each([
     ["search_accounts", { query: "Acme" }, "AiTool_SearchAccounts"],
     ["get_opportunity_summary", { opportunityId: OPP }, "AiTool_GetOpportunitySummary"],
+    ["list_renewals_due", { daysAhead: 90 }, "AiTool_ListRenewalsDue"],
     ["propose_opportunity_update", { opportunityId: OPP, field: "StageName", newValue: "Closed Won", reason: "r" }, "AiTool_ProposeOpportunityUpdate"],
     ["propose_renewal", { contractId: "800000000000001AAA", reason: "r" }, "AiTool_ProposeRenewal"],
   ])("%s posts to the right Apex action", async (name, args, cls) => {
@@ -42,6 +43,15 @@ describe("tools", () => {
     expect(JSON.parse(init.body)).toEqual({ inputs: [args] });
     expect(init.headers.Authorization).toBe(`Bearer ${TOKEN}`);
     expect(res.isError).toBeUndefined();
+  });
+
+  it("list_renewals_due accepts no input and rejects a window outside 1..365", async () => {
+    fetchMock.mockResolvedValue(ok({ outcome: "Allowed", resultJson: "[]" }));
+    expect((await runTool(client(), tool("list_renewals_due"), {})).isError).toBeUndefined();
+    expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toEqual({ inputs: [{}] });
+    for (const daysAhead of [0, 366, 1.5]) {
+      expect((await runTool(client(), tool("list_renewals_due"), { daysAhead })).isError).toBe(true);
+    }
   });
 
   it("returns resultJson as text", async () => {

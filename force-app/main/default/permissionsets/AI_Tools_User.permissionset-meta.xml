@@ -4,6 +4,7 @@
     <description>Grants the AI_Tools_User custom permission and the AI tool classes.</description>
     <hasActivationRequired>false</hasActivationRequired>
     <classAccesses><apexClass>AiTool_SearchAccounts</apexClass><enabled>true</enabled></classAccesses>
+    <classAccesses><apexClass>AiTool_ListRenewalsDue</apexClass><enabled>true</enabled></classAccesses>
     <classAccesses><apexClass>AiTool_GetOpportunitySummary</apexClass><enabled>true</enabled></classAccesses>
     <classAccesses><apexClass>AiTool_ProposeOpportunityUpdate</apexClass><enabled>true</enabled></classAccesses>
     <classAccesses><apexClass>AiTool_ProposeRenewal</apexClass><enabled>true</enabled></classAccesses>

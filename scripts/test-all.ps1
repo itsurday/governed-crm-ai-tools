@@ -20,7 +20,7 @@ Write-Host '=== Apex RunLocalTests'
 & sf apex run test --target-org $TargetOrg --test-level RunLocalTests --code-coverage --result-format json --wait 30 --output-dir $tmp 2>$null | Out-File -Encoding utf8 $resultFile
 if ($LASTEXITCODE -ne 0) { Write-Host 'FAILED: Apex tests'; $failed += 'Apex tests' }
 
-$required = 'AiToolGateway','AiAudit','AiTool_SearchAccounts','AiTool_GetOpportunitySummary','AiTool_ProposeOpportunityUpdate','AiTool_ProposeRenewal','AiProposalService'
+$required = 'AiToolGateway','AiAudit','AiTool_SearchAccounts','AiTool_ListRenewalsDue','AiTool_GetOpportunitySummary','AiTool_ProposeOpportunityUpdate','AiTool_ProposeRenewal','AiProposalService'
 try {
     $json = (Get-Content $resultFile -Raw) | ConvertFrom-Json
     $cov = @{}

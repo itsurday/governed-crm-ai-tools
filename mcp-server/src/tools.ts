@@ -25,6 +25,12 @@ export const TOOLS: ToolDef[] = [
     schema: z.object({ opportunityId: sfId }),
   },
   {
+    name: "list_renewals_due",
+    description: "List the signed-in user's Activated Contracts that end within the next N days (default 120).",
+    apexClass: "AiTool_ListRenewalsDue",
+    schema: z.object({ daysAhead: z.number().int().min(1).max(365).optional() }),
+  },
+  {
     name: "propose_opportunity_update",
     description: `Propose a change to one field of an Opportunity. ${PROPOSE_NOTE}`,
     apexClass: "AiTool_ProposeOpportunityUpdate",

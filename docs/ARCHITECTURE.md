@@ -10,7 +10,7 @@ mcp-server/  (Node 20, TypeScript, MCP SDK, zod)      no business logic
    | HTTPS  POST /services/data/vNN.N/actions/custom/apex/<Class>
 Salesforce scratch org (runs as the signed-in user)
    - AiToolGateway      custom permission, tool enabled, field allowlist, row cap, audit
-   - AiReadTools        search_accounts, get_opportunity_summary (SOQL WITH USER_MODE)
+   - AiReadTools        search_accounts, get_opportunity_summary, list_renewals_due (SOQL WITH USER_MODE)
    - AiProposalTools    propose_opportunity_update, propose_renewal -> AI_Action_Proposal__c
    - AiProposalService  confirm / reject: stale check, DML as user
    - aiProposalInbox    LWC on Home and Opportunity pages

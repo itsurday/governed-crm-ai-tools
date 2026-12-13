@@ -9,7 +9,7 @@ Salesforce's hosted MCP servers already run as the user, but they expose whole o
 
 ## Solution
 - **Two product lines in one org.** Record types, `Product_Line__c`, a role tree, Private defaults and sharing rules. A Line B rep never sees a Line A deal.
-- **Four MCP tools** that call invocable Apex as the signed-in user: `search_accounts`, `get_opportunity_summary`, `propose_opportunity_update`, `propose_renewal`. All rules live in Salesforce. The MCP server only maps tools to the REST actions endpoint.
+- **Five MCP tools** that call invocable Apex as the signed-in user: `search_accounts`, `get_opportunity_summary`, `list_renewals_due` (input `daysAhead` 1 to 365, default 120), `propose_opportunity_update`, `propose_renewal`. All rules live in Salesforce. The MCP server only maps tools to the REST actions endpoint.
 - **Allowlisted fields.** An admin edits Custom Metadata to change what an AI model may receive. Free text is never sent.
 - **Writes are proposals.** A proposal shows old value to new value in the **AI Proposals** inbox (LWC). The same person confirms. If the record changed meanwhile, the proposal is Stale.
 - **Audit.** Every call writes an `AI_Tool_Call__c` row. Revenue Ops reads it in a report. Reps cannot.
@@ -22,7 +22,7 @@ Salesforce's hosted MCP servers already run as the user, but they expose whole o
 | Flow | Record-triggered Flow on `AI_Action_Proposal__c` that sets `Expires_At__c` (proposal + 24 h), and an autolaunched Flow used by the renewal path | Flow files in `force-app/main/default/flows`. Create a proposal and see `Expires_At__c` filled |
 | Apex, SOQL | `AiToolGateway`, the `AiTool_*` invocable classes, `AiProposalService`. Reads run in user mode and are `LIMIT`ed. DML runs as the user on apply | Code review. `sf apex run test --test-level RunLocalTests --code-coverage` |
 | LWC | `aiProposalInbox` (list, old to new diff, Confirm/Reject, error toasts) | `npm run test:unit` (Jest). Open the Home page in the scratch org |
-| AI assistants / MCP that use enterprise data and actions securely | `mcp-server/` (TypeScript, official MCP SDK, stdio) with 4 tools. Per-user token from the sf CLI login. Tools map 1:1 to invocable Apex. No business logic in the server | `npm test` in `mcp-server/`. `node scripts/smoke-mcp.mjs --as rep-a` and `--as rep-b` show different results. Connect an MCP client and call a tool |
+| AI assistants / MCP that use enterprise data and actions securely | `mcp-server/` (TypeScript, official MCP SDK, stdio) with 5 tools. Per-user token from the sf CLI login. Tools map 1:1 to invocable Apex. No business logic in the server | `npm test` in `mcp-server/`. `node scripts/smoke-mcp.mjs --as rep-a` and `--as rep-b` show different results. Connect an MCP client and call a tool |
 | REST integration | The MCP server calls `POST /services/data/vNN.N/actions/custom/apex/<Class>` | `mcp-server/src/salesforce.ts`. Vitest with mocked fetch checks request shape and error mapping |
 | Lead-to-cash | `propose_renewal` on a standard Contract creates a renewal Opportunity (same Account and product line, `Renewal_Of__c` lookup) | Confirm a renewal proposal. The new Opportunity appears with the right fields |
 | Communicating architecture trade-offs | ADRs, [docs/threat-model.md](docs/threat-model.md), [docs/build-vs-configure.md](docs/build-vs-configure.md), the "tools we chose not to expose" table | Read the docs. Ask "why not hosted MCP?" and use the comparison table |
@@ -109,7 +109,7 @@ Salesforce scratch org (runs as rep-a)
    |- AiToolGateway        checks AI_Tools_User permission and AI_Tool__mdt.Enabled__c,
    |                       applies AI_Field_Allowlist__mdt, caps rows
    |- AiAudit              writes AI_Tool_Call__c (system mode, insert only)
-   |- AiTool_* (read)      search_accounts, get_opportunity_summary   (user-mode SOQL)
+   |- AiTool_* (read)      search_accounts, get_opportunity_summary, list_renewals_due   (user-mode SOQL)
    |- AiTool_Propose*      propose_opportunity_update, propose_renewal -> AI_Action_Proposal__c (Pending)
    |- AiProposalService    confirm / reject from the LWC: stale check, DML as user, status update
    |- aiProposalInbox LWC  Home and Opportunity record page
