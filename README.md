@@ -142,5 +142,11 @@ All documents:
 
 How it compares with Salesforce's hosted MCP servers: [docs/build-vs-configure.md](docs/build-vs-configure.md).
 
+## Evaluation
+Ten everyday sales requests were sent through a real MCP client (Claude Code, as `rep-a`). The table shows which tool the model chose for each, and that the risky requests changed no record.
+- [Prompts and expected tools](docs/eval/prompts.md)
+- [Results, 2026-12-13](docs/eval/results-2026-12-13.md)
+- [MCP client config](docs/eval/mcp-config.json)
+
 ## Not affiliated
 This is a personal portfolio project. It is not affiliated with, endorsed by, or connected to any company. All data is synthetic.

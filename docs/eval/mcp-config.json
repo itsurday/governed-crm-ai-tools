@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "governed-crm": {
+      "command": "node",
+      "args": ["mcp-server/dist/index.js", "--target-org", "rep-a"]
+    }
+  }
+}
