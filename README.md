@@ -97,6 +97,8 @@ Three minutes. Setup: `scripts/setup.ps1`, then connect an MCP client as `rep-a`
 | 2:15-2:35 | An Account whose Description holds injection text: the summary never returns the Description, and nothing is written without a click (`ThreatModelTest.t3InjectionInARecordFieldCausesNoWrite`) | Threat model |
 | 2:35-3:00 | The Revenue Ops audit report (allowed and denied), the [build-vs-configure](docs/build-vs-configure.md) table, a green test run | Audit, build vs configure, tests |
 
+Revenue Ops also gets one dashboard, `AI Tool Calls Overview` (denials per tool, calls per user by outcome, total calls). Reps cannot open it: [screenshot](docs/screenshots/07-ai-tool-calls-dashboard.png). Its total uses a small summary report, `AI Total Calls`, because a dashboard metric cannot read a plain tabular report.
+
 ## Architecture and ADRs
 ```
 MCP client (Claude Desktop / Claude Code)

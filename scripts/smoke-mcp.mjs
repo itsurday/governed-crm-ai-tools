@@ -68,6 +68,13 @@ try {
     renewalsOk = mine.length > 0 && mine.every((n) => lineOf.get(n) === (as === "rep-a" ? "Line A" : "Line B"));
   }
 
+  // An Opportunity the user cannot see is denied and logged as Outcome Denied (feeds the dashboard).
+  const denied = await client.callTool({ name: "propose_opportunity_update", arguments: { opportunityId: "006000000000000AAA", field: "NextStep", newValue: "x", reason: "Smoke test: expected denial" } });
+  console.log(`propose_opportunity_update(unknown opportunity) as ${as} (isError=${!!denied.isError}):\n${denied.content[0].text}`);
+
+  const denied2 = await client.callTool({ name: "propose_renewal", arguments: { contractId: "800000000000000AAA", reason: "Smoke test: expected denial" } });
+  console.log(`propose_renewal(unknown contract) as ${as} (isError=${!!denied2.isError}):\n${denied2.content[0].text}`);
+
   const gotIt = !summary.isError && text.includes(opp.Id);
   const notFound = /not found/i.test(text);
   const behaves = as === "rep-a" ? gotIt : notFound;
