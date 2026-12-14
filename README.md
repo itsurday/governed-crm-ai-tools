@@ -47,6 +47,7 @@ npm run lint
 npm run test:unit -- --passWithNoTests
 ```
 MCP server tests: `cd mcp-server; npm ci; npm test`.
+Apex tests run locally with `scripts/test-all.ps1` against a scratch org; GitHub CI runs the org-free checks.
 Apex tests (all): `sf apex run test --test-level RunLocalTests --target-org gcai --result-format human --wait 10`.
 Threat model tests: `sf apex run test --class-names ThreatModelTest --target-org gcai --result-format human --wait 10`.
 Access checks as the real users (after setup): `powershell -File scripts/verify-access.ps1`.
