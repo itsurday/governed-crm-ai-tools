@@ -35,7 +35,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
       - run: npm install --global @salesforce/cli
       - run: sf plugins install code-analyzer
       - run: sf code-analyzer run --workspace force-app --severity-threshold 2
