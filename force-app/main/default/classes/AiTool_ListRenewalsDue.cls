@@ -87,7 +87,7 @@ public with sharing class AiTool_ListRenewalsDue {
         }
         result.add(myRole);
         Map<Id, List<Id>> children = new Map<Id, List<Id>>();
-        for (UserRole r : [SELECT Id, ParentRoleId FROM UserRole WHERE ParentRoleId != NULL]) {
+        for (UserRole r : [SELECT Id, ParentRoleId FROM UserRole WHERE ParentRoleId != NULL]) { // NOPMD ApexCRUDViolation: role hierarchy is read in system mode on purpose (no user access to UserRole needed); it only returns Ids, see ADR 0012
             if (!children.containsKey(r.ParentRoleId)) {
                 children.put(r.ParentRoleId, new List<Id>());
             }
